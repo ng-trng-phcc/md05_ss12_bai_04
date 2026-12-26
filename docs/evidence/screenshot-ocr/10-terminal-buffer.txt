@@ -1,0 +1,23 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:51+07:00
+
+$ cat docs/evidence/non-loopback-access-test.txt
+Recorded actual bounded curl attempt; ONLY the host IPv4 was redacted.
+
+Local test from physical host to its own active non-loopback IPv4 (address redacted).
+TCP target=HOST_NON_LOOPBACK_IPV4:19084
+Before: HTTP 200; actual JSON={"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}
+Actual curl exit=7
+*   Trying HOST_NON_LOOPBACK_IPV4:19084...
+* connect to HOST_NON_LOOPBACK_IPV4 port 19084 from HOST_NON_LOOPBACK_IPV4 port 60412 failed: Connection refused
+* Failed to connect to HOST_NON_LOOPBACK_IPV4:19084 after 0 ms: Could not connect to server
+* closing connection #0
+curl: (7) Failed to connect to HOST_NON_LOOPBACK_IPV4:19084 after 0 ms: Could not connect to server
+
+After: HTTP 200; actual JSON={"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}
+After Nginx: HTTP 200; actual JSON={"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}
+Not an independent external-client / Internet test.
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:51  ─╮
+╰─                                                                                                                                           ─╯

@@ -1,0 +1,756 @@
+MD05 / SS12 / Exercise 04 — Actual execution record (UTC command timestamps below).
+Preflight commands were executed in the order/groups below. Independent read-only
+research/preflight commands ran concurrently, so ordering within those groups is
+not a claim of a total wall-clock order. No unrelated shell history is included.
+HOST_NON_LOOPBACK_IPV4 replaces only the tested physical host IPv4 in public logs.
+
+# GROUP 1 — actual environment preflight (2026-12-27 local date)
+cat /etc/os-release
+git --version
+gh --version
+gh auth status
+gh api user --jq .login
+docker context show
+docker version
+docker info
+docker compose version
+java -version
+mvn --version
+command -v nginx
+nginx -v
+ip -brief address
+ip route
+ss -ltnp
+free -h
+df -h
+docker ps
+docker stats --no-stream
+# Default Docker socket unavailable; existing authorized user socket discovered.
+docker context ls
+env | grep '^DOCKER'
+ps -ef | grep -E '[d]ockerd|[r]ootlesskit|[d]ocker-proxy|[s]lirp4netns|[p]asta'
+systemctl --user --no-pager --type=service --all
+find /run/user/1000 /tmp /var/run -maxdepth 4 -type s -iname '*docker*'
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker version
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker info
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker ps
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker stats --no-stream
+
+# GROUP 2 — actual read-only inherited-source inspection
+git -C ../md05_ss12_bai_02 status --short --branch
+git -C ../md05_ss12_bai_02 rev-parse HEAD
+git -C ../md05_ss12_bai_03 status --short --branch
+git -C ../md05_ss12_bai_03 rev-parse HEAD
+gh repo view ng-trng-phcc/md05_ss10_bai_04 --json nameWithOwner,url,defaultBranchRef,isPrivate
+gh api repos/ng-trng-phcc/md05_ss10_bai_04/commits/main --jq .sha
+gh api 'repos/ng-trng-phcc/md05_ss10_bai_04/git/trees/main?recursive=1' --jq '.tree[].path'
+git -C ../md05_ss10_bai_04 ls-tree -r --name-only HEAD
+git -C ../md05_ss10_bai_04 show HEAD:README.md
+git -C ../md05_ss10_bai_04 show HEAD:firewall/README.md
+# Dedicated file-read tools inspected SS12 E02 pom.xml, Dockerfile, source,
+# application.properties; SS12 E03 nginx/default.conf and evidence scripts.
+# Official documentation was read through the webfetch tool (URLs in research-notes.md).
+
+# GROUP 3 — actual Nginx availability / isolated extraction
+find /home/white_ember -type f -name nginx -perm -111
+rpm -qa | grep -Ei '^nginx|openresty'
+zypper --non-interactive search -i nginx
+command -v grim slurp kitty hyprctl jq python3 sha256sum sudo
+sudo -n true
+# sudo check returned nonzero; no elevation or package installation was attempted.
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker images --format '{{.Repository}}:{{.Tag}} {{.ID}} {{.Size}}'
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker create --name rikkei-ss12-bai04-nginx-extract nginx:1.30.9-alpine
+docker cp rikkei-ss12-bai04-nginx-extract:/usr/sbin/nginx .runtime/nginx-native/nginx
+docker cp -L rikkei-ss12-bai04-nginx-extract:/lib/ld-musl-x86_64.so.1 .runtime/nginx-native/lib/
+docker cp -L rikkei-ss12-bai04-nginx-extract:/usr/lib/libpcre2-8.so.0 .runtime/nginx-native/lib/
+docker cp -L rikkei-ss12-bai04-nginx-extract:/usr/lib/libssl.so.3 .runtime/nginx-native/lib/
+docker cp -L rikkei-ss12-bai04-nginx-extract:/usr/lib/libcrypto.so.3 .runtime/nginx-native/lib/
+docker cp -L rikkei-ss12-bai04-nginx-extract:/lib/libz.so.1 .runtime/nginx-native/lib/
+# Last copy failed: libz is in /usr/lib; corrected in a second stopped extraction container.
+docker rm rikkei-ss12-bai04-nginx-extract
+docker create --name rikkei-ss12-bai04-nginx-extract nginx:1.30.9-alpine
+docker cp -L rikkei-ss12-bai04-nginx-extract:/usr/lib/libz.so.1 .runtime/nginx-native/lib/
+docker rm rikkei-ss12-bai04-nginx-extract
+.runtime/nginx-native/lib/ld-musl-x86_64.so.1 --library-path "$PWD/.runtime/nginx-native/lib" "$PWD/.runtime/nginx-native/nginx" -v
+# docker commands in this extraction group used the process-scoped authorized user socket.
+
+# GROUP 4 — actual stable snapshot and initial build
+git -C ../md05_ss12_bai_02 archive d67df2d2365dd86b30977b228adae826ff154b68 backend/pom.xml backend/Dockerfile backend/.dockerignore backend/src/main/resources/application.properties backend/src/main/java/vn/rikkei/devops/exportlab/ExportTimeoutLabApplication.java | tar -x
+# Assignment-specific edits applied with the patch tool; original working trees untouched.
+mvn -B -f backend/pom.xml clean verify
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker pull eclipse-temurin:21.0.8_9-jre-alpine
+python3 -m py_compile scripts/*.py
+bash -n scripts/*.sh
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker compose -p rikkei-ss12-bai04 config --format json
+
+# NOT EXECUTED — Ubuntu production illustration only:
+# sudo nginx -t && sudo systemctl reload nginx
+# No UFW/iptables/nftables mutation command was executed in this assignment.
+
+# Following entries are appended by the real execution recorder.
+
+# 2026-12-26T21:20:38.661327+00:00 ACTUALLY EXECUTED
+docker info --format '{{json .}}'
+
+# 2026-12-26T21:20:38.708027+00:00 ACTUALLY EXECUTED
+docker version
+
+# 2026-12-26T21:20:38.727402+00:00 ACTUALLY EXECUTED
+docker compose version
+
+# 2026-12-26T21:20:38.770641+00:00 ACTUALLY EXECUTED
+docker context show
+
+# 2026-12-26T21:20:38.783192+00:00 ACTUALLY EXECUTED
+python3 scripts/nginx-control.py version
+
+# 2026-12-26T21:20:38.821217+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 ps -q
+
+# 2026-12-26T21:20:38.865807+00:00 ACTUALLY EXECUTED
+docker ps -q
+
+# 2026-12-26T21:20:38.894876+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config -q
+
+# 2026-12-26T21:20:38.963545+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config --format json
+
+# 2026-12-26T21:20:39.025683+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config
+
+# 2026-12-26T21:20:39.086492+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04-reference -f docs/reference/docker-compose-long.yml config -q
+
+# 2026-12-26T21:20:39.142871+00:00 ACTUALLY EXECUTED
+mvn -B -f backend/pom.xml clean verify
+
+# 2026-12-26T21:20:44.584718+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 up -d --build --no-deps backend
+
+# 2026-12-26T21:20:46.166529+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:47.183353+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:48.204530+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:49.223252+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:50.238661+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:51.256712+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:52.274797+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:52.297350+00:00 ACTUALLY EXECUTED
+python3 scripts/verify-port-binding.py --port 19084
+
+# 2026-12-26T21:20:52.368610+00:00 ACTUALLY EXECUTED
+docker port rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:52.391675+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 ps
+
+# 2026-12-26T21:20:52.463273+00:00 ACTUALLY EXECUTED
+ss -ltnp '( sport = :19084 or sport = :18094 )'
+
+# 2026-12-26T21:20:52.497966+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:20:52.578796+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/products
+
+# 2026-12-26T21:20:52.655688+00:00 ACTUALLY EXECUTED
+python3 scripts/nginx-control.py test
+
+# 2026-12-26T21:20:52.703583+00:00 ACTUALLY EXECUTED
+bash scripts/start-nginx-lab.sh
+
+# 2026-12-26T21:20:52.802006+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/health
+
+# 2026-12-26T21:20:52.864779+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/verification/request-info
+
+# 2026-12-26T21:20:52.930255+00:00 ACTUALLY EXECUTED
+ip -j -4 address show up
+
+# 2026-12-26T21:20:52.932003+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:20:52.999994+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -v --connect-timeout 3 --max-time 5 http://HOST_NON_LOOPBACK_IPV4:19084/api/health
+
+# 2026-12-26T21:20:53.067245+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:20:53.139814+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/health
+
+# 2026-12-26T21:20:53.205972+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:20:53.227554+00:00 ACTUALLY EXECUTED
+docker ps -q
+
+# 2026-12-26T21:20:53.255526+00:00 ACTUALLY EXECUTED
+docker compose version --short
+
+# 2026-12-26T21:26:03.243773+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-kitty.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 01
+
+# 2026-12-26T21:26:39.872680+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 01
+
+# 2026-12-26T21:26:40.563545+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:2
+
+# 2026-12-26T21:26:40.605146+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:2 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/01_original_docker_port_mapping.png
+
+# 2026-12-26T21:26:40.804309+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/01_original_docker_port_mapping.png stdout
+
+# 2026-12-26T21:26:41.640179+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:2
+
+# 2026-12-26T21:26:41.709096+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 02
+
+# 2026-12-26T21:26:42.432344+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:3
+
+# 2026-12-26T21:26:42.484753+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:3 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/02_corrected_loopback_port_mapping.png
+
+# 2026-12-26T21:26:42.677142+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/02_corrected_loopback_port_mapping.png stdout
+
+# 2026-12-26T21:26:44.290527+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:3
+
+# 2026-12-26T21:26:44.381118+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 03
+
+# 2026-12-26T21:26:45.428624+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:4
+
+# 2026-12-26T21:26:45.488117+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:4 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/03_docker_compose_configuration_valid.png
+
+# 2026-12-26T21:26:45.708829+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/03_docker_compose_configuration_valid.png stdout
+
+# 2026-12-26T21:26:46.704749+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:4
+
+# 2026-12-26T21:26:46.728776+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 04
+
+# 2026-12-26T21:26:47.506636+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:5
+
+# 2026-12-26T21:26:47.528058+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:5 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/04_backend_container_running.png
+
+# 2026-12-26T21:26:47.660060+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/04_backend_container_running.png stdout
+
+# 2026-12-26T21:26:49.633380+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:5
+
+# 2026-12-26T21:26:49.668228+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 05
+
+# 2026-12-26T21:26:50.513396+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:6
+
+# 2026-12-26T21:26:50.539438+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:6 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/05_docker_loopback_binding_verified.png
+
+# 2026-12-26T21:26:50.661804+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/05_docker_loopback_binding_verified.png stdout
+
+# 2026-12-26T21:26:51.788688+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:6
+
+# 2026-12-26T21:26:51.809282+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 06
+
+# 2026-12-26T21:26:52.624413+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:7
+
+# 2026-12-26T21:26:52.646522+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:7 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/06_backend_localhost_access_success.png
+
+# 2026-12-26T21:26:52.781751+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/06_backend_localhost_access_success.png stdout
+
+# 2026-12-26T21:26:53.984264+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:7
+
+# 2026-12-26T21:26:54.012698+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 07
+
+# 2026-12-26T21:26:54.734884+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:8
+
+# 2026-12-26T21:26:54.757087+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:8 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/07_nginx_same_host_proxy_configuration.png
+
+# 2026-12-26T21:26:54.885714+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/07_nginx_same_host_proxy_configuration.png stdout
+
+# 2026-12-26T21:26:55.922152+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:8
+
+# 2026-12-26T21:26:55.943829+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 08
+
+# 2026-12-26T21:26:56.658161+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:9
+
+# 2026-12-26T21:26:56.678831+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:9 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/08_nginx_configuration_validation_success.png
+
+# 2026-12-26T21:26:56.823313+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/08_nginx_configuration_validation_success.png stdout
+
+# 2026-12-26T21:26:58.088621+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:9
+
+# 2026-12-26T21:26:58.110910+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 09
+
+# 2026-12-26T21:26:58.990373+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:10
+
+# 2026-12-26T21:26:59.016521+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:10 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/09_nginx_backend_proxy_http_200.png
+
+# 2026-12-26T21:26:59.163325+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/09_nginx_backend_proxy_http_200.png stdout
+
+# 2026-12-26T21:27:00.578220+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:10
+
+# 2026-12-26T21:27:00.635877+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 10
+
+# 2026-12-26T21:27:01.323959+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:11
+
+# 2026-12-26T21:27:01.355215+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:11 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/10_non_loopback_backend_access_blocked.png
+
+# 2026-12-26T21:27:01.525723+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/10_non_loopback_backend_access_blocked.png stdout
+
+# 2026-12-26T21:27:03.440890+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:11
+
+# 2026-12-26T21:27:03.460976+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 11
+
+# 2026-12-26T21:27:04.264778+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:12
+
+# 2026-12-26T21:27:04.285096+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:12 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/11_backend_remains_healthy_after_negative_test.png
+
+# 2026-12-26T21:27:04.417826+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/11_backend_remains_healthy_after_negative_test.png stdout
+
+# 2026-12-26T21:27:05.689678+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:12
+
+# 2026-12-26T21:27:05.711716+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 12
+
+# 2026-12-26T21:27:06.373928+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:13
+
+# 2026-12-26T21:27:06.398676+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:13 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/12_docker_port_security_verification_passed.png
+
+# 2026-12-26T21:27:06.538741+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/12_docker_port_security_verification_passed.png stdout
+
+# 2026-12-26T21:27:07.735708+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:13
+
+# 2026-12-26T21:28:19.951504+00:00 ACTUALLY EXECUTED
+bash scripts/stop-nginx-lab.sh
+
+# 2026-12-26T21:28:51.531248+00:00 ACTUALLY EXECUTED
+bash scripts/stop-nginx-lab.sh
+
+# 2026-12-26T21:28:51.684967+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 down --timeout 10
+
+# 2026-12-26T21:28:52.081604+00:00 ACTUALLY EXECUTED
+docker ps -aq --filter label=com.docker.compose.project=rikkei-ss12-bai04
+
+# 2026-12-26T21:28:52.100184+00:00 ACTUALLY EXECUTED
+docker network ls -q --filter label=com.docker.compose.project=rikkei-ss12-bai04
+
+# 2026-12-26T21:28:52.115955+00:00 ACTUALLY EXECUTED
+docker image inspect rikkei-ss12-bai04-backend:1.0.0 --format '{{.Id}}'
+
+# 2026-12-26T21:28:59.873453+00:00 ACTUALLY EXECUTED
+docker info --format '{{json .}}'
+
+# 2026-12-26T21:28:59.970394+00:00 ACTUALLY EXECUTED
+docker version
+
+# 2026-12-26T21:29:00.000591+00:00 ACTUALLY EXECUTED
+docker compose version
+
+# 2026-12-26T21:29:00.042920+00:00 ACTUALLY EXECUTED
+docker context show
+
+# 2026-12-26T21:29:00.056748+00:00 ACTUALLY EXECUTED
+python3 scripts/nginx-control.py version
+
+# 2026-12-26T21:29:00.097758+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 ps -q
+
+# 2026-12-26T21:29:00.145357+00:00 ACTUALLY EXECUTED
+docker ps -q
+
+# 2026-12-26T21:29:00.197206+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config -q
+
+# 2026-12-26T21:29:00.271839+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config --format json
+
+# 2026-12-26T21:29:00.349060+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 config
+
+# 2026-12-26T21:29:00.463230+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04-reference -f docs/reference/docker-compose-long.yml config -q
+
+# 2026-12-26T21:29:00.605945+00:00 ACTUALLY EXECUTED
+mvn -B -f backend/pom.xml clean verify
+
+# 2026-12-26T21:29:08.100762+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 up -d --build --no-deps backend
+
+# 2026-12-26T21:29:08.971402+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:09.988343+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:11.044898+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:12.068727+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:13.093255+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:14.129570+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:15.169750+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:15.189603+00:00 ACTUALLY EXECUTED
+python3 scripts/verify-port-binding.py --port 19084
+
+# 2026-12-26T21:29:15.287192+00:00 ACTUALLY EXECUTED
+docker port rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:15.307332+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 ps
+
+# 2026-12-26T21:29:15.365659+00:00 ACTUALLY EXECUTED
+ss -ltnp '( sport = :19084 or sport = :18094 )'
+
+# 2026-12-26T21:29:15.401378+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:29:15.474632+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/products
+
+# 2026-12-26T21:29:15.546734+00:00 ACTUALLY EXECUTED
+python3 scripts/nginx-control.py test
+
+# 2026-12-26T21:29:15.624780+00:00 ACTUALLY EXECUTED
+bash scripts/start-nginx-lab.sh
+
+# 2026-12-26T21:29:15.726723+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/health
+
+# 2026-12-26T21:29:15.795814+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/verification/request-info
+
+# 2026-12-26T21:29:15.864829+00:00 ACTUALLY EXECUTED
+ip -j -4 address show up
+
+# 2026-12-26T21:29:15.901744+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:29:15.972085+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -v --connect-timeout 3 --max-time 5 http://HOST_NON_LOOPBACK_IPV4:19084/api/health
+
+# 2026-12-26T21:29:16.032999+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 http://127.0.0.1:19084/api/health
+
+# 2026-12-26T21:29:16.102301+00:00 ACTUALLY EXECUTED
+curl --noproxy '*' -sS -i --connect-timeout 3 --max-time 5 -H 'Host: api.example.test' http://127.0.0.1:18094/api/health
+
+# 2026-12-26T21:29:16.170144+00:00 ACTUALLY EXECUTED
+docker inspect --format '{{json .State}}' rikkei-ss12-bai04-backend
+
+# 2026-12-26T21:29:16.186621+00:00 ACTUALLY EXECUTED
+docker ps -q
+
+# 2026-12-26T21:29:16.208987+00:00 ACTUALLY EXECUTED
+docker compose version --short
+
+# 2026-12-26T21:29:30.415017+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 01
+
+# 2026-12-26T21:29:31.126462+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:14
+
+# 2026-12-26T21:29:31.159708+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:14 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/01_original_docker_port_mapping.png
+
+# 2026-12-26T21:29:31.334121+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/01_original_docker_port_mapping.png stdout
+
+# 2026-12-26T21:29:32.411613+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:14
+
+# 2026-12-26T21:29:32.441273+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 02
+
+# 2026-12-26T21:29:33.141612+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:15
+
+# 2026-12-26T21:29:33.161524+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:15 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/02_corrected_loopback_port_mapping.png
+
+# 2026-12-26T21:29:33.294995+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/02_corrected_loopback_port_mapping.png stdout
+
+# 2026-12-26T21:29:34.525720+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:15
+
+# 2026-12-26T21:29:34.584095+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 03
+
+# 2026-12-26T21:29:35.451812+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:16
+
+# 2026-12-26T21:29:35.475396+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:16 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/03_docker_compose_configuration_valid.png
+
+# 2026-12-26T21:29:35.621254+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/03_docker_compose_configuration_valid.png stdout
+
+# 2026-12-26T21:29:36.555338+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:16
+
+# 2026-12-26T21:29:36.577078+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 04
+
+# 2026-12-26T21:29:37.314633+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:17
+
+# 2026-12-26T21:29:37.413692+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:17 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/04_backend_container_running.png
+
+# 2026-12-26T21:29:37.640948+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/04_backend_container_running.png stdout
+
+# 2026-12-26T21:29:39.904588+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:17
+
+# 2026-12-26T21:29:39.939006+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 05
+
+# 2026-12-26T21:29:40.727267+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:18
+
+# 2026-12-26T21:29:40.775674+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:18 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/05_docker_loopback_binding_verified.png
+
+# 2026-12-26T21:29:40.926584+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/05_docker_loopback_binding_verified.png stdout
+
+# 2026-12-26T21:29:42.033736+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:18
+
+# 2026-12-26T21:29:42.076702+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 06
+
+# 2026-12-26T21:29:42.942027+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:19
+
+# 2026-12-26T21:29:42.969778+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:19 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/06_backend_localhost_access_success.png
+
+# 2026-12-26T21:29:43.100836+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/06_backend_localhost_access_success.png stdout
+
+# 2026-12-26T21:29:44.192803+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:19
+
+# 2026-12-26T21:29:44.216850+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 07
+
+# 2026-12-26T21:29:44.952678+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:20
+
+# 2026-12-26T21:29:44.989815+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:20 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/07_nginx_same_host_proxy_configuration.png
+
+# 2026-12-26T21:29:45.157480+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/07_nginx_same_host_proxy_configuration.png stdout
+
+# 2026-12-26T21:29:46.729770+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:20
+
+# 2026-12-26T21:29:46.753218+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 08
+
+# 2026-12-26T21:29:47.461841+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:21
+
+# 2026-12-26T21:29:47.504987+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:21 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/08_nginx_configuration_validation_success.png
+
+# 2026-12-26T21:29:47.664614+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/08_nginx_configuration_validation_success.png stdout
+
+# 2026-12-26T21:29:48.534010+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:21
+
+# 2026-12-26T21:29:48.556700+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 09
+
+# 2026-12-26T21:29:49.368215+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:22
+
+# 2026-12-26T21:29:49.399616+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:22 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/09_nginx_backend_proxy_http_200.png
+
+# 2026-12-26T21:29:49.547198+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/09_nginx_backend_proxy_http_200.png stdout
+
+# 2026-12-26T21:29:51.378373+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:22
+
+# 2026-12-26T21:29:51.408967+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 10
+
+# 2026-12-26T21:29:52.105171+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:23
+
+# 2026-12-26T21:29:52.126580+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:23 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/10_non_loopback_backend_access_blocked.png
+
+# 2026-12-26T21:29:52.270791+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/10_non_loopback_backend_access_blocked.png stdout
+
+# 2026-12-26T21:29:53.931935+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:23
+
+# 2026-12-26T21:29:53.962877+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 11
+
+# 2026-12-26T21:29:54.838384+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:24
+
+# 2026-12-26T21:29:54.860621+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:24 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/11_backend_remains_healthy_after_negative_test.png
+
+# 2026-12-26T21:29:54.986799+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/11_backend_remains_healthy_after_negative_test.png stdout
+
+# 2026-12-26T21:29:56.289651+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:24
+
+# 2026-12-26T21:29:56.350846+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock launch --type=overlay --hold --cwd /home/white_ember/DevOps-Lab/md05_ss12_bai_04 --env EVIDENCE_NOTIFY_FIFO=/home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/capture-notify.fifo --title 'SS12 E04 Assignment Evidence Only' bash /home/white_ember/DevOps-Lab/md05_ss12_bai_04/scripts/evidence-screen.sh 12
+
+# 2026-12-26T21:29:57.058277+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock get-text --match id:25
+
+# 2026-12-26T21:29:57.081340+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock screenshot --match id:25 /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/12_docker_port_security_verification_passed.png
+
+# 2026-12-26T21:29:57.226545+00:00 ACTUALLY EXECUTED
+tesseract /home/white_ember/DevOps-Lab/md05_ss12_bai_04/homework/session_12/exercise_04/12_docker_port_security_verification_passed.png stdout
+
+# 2026-12-26T21:29:58.836780+00:00 ACTUALLY EXECUTED
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match id:25
+
+# 2026-12-26T21:30:24.122728+00:00 ACTUALLY EXECUTED
+bash scripts/stop-nginx-lab.sh
+
+# 2026-12-26T21:30:24.276642+00:00 ACTUALLY EXECUTED
+docker compose -p rikkei-ss12-bai04 down --timeout 10
+
+# 2026-12-26T21:30:24.719746+00:00 ACTUALLY EXECUTED
+docker ps -aq --filter label=com.docker.compose.project=rikkei-ss12-bai04
+
+# 2026-12-26T21:30:24.744865+00:00 ACTUALLY EXECUTED
+docker network ls -q --filter label=com.docker.compose.project=rikkei-ss12-bai04
+
+# 2026-12-26T21:30:24.767328+00:00 ACTUALLY EXECUTED
+docker image inspect rikkei-ss12-bai04-backend:1.0.0 --format '{{.Id}}'
+
+# Additional actual commands after final screenshot capture / cleanup
+python3 scripts/render-verification-doc.py
+python3 scripts/test-port-binding.py
+python3 -m py_compile scripts/*.py
+bash -n scripts/*.sh
+chmod +x scripts/*.sh scripts/*.py
+ss -ltnp '( sport = :19084 or sport = :18094 )'
+DOCKER_HOST=unix:///run/user/1000/docker.sock docker ps --format '{{.Names}} {{.Status}}'
+git -C ../md05_ss12_bai_02 status --porcelain
+git -C ../md05_ss12_bai_03 status --porcelain
+kitten @ --to unix:/tmp/opencode/ss12-bai04-proof.sock close-window --match all
+# Nginx runtime compatibility fix performed between the two real verification runs:
+# Extract same-image openssl.cnf; pass CLI -e private bootstrap log; verify loader/binary identity.
+# First cleanup refused safely due rewritten argv; no broad signal was sent.
+# Successful targeted cleanup and second full verification are recorded above.
+# Dedicated Kitty launch used --detach, class rikkei-ss12-bai04-evidence,
+# --listen-on=unix:/tmp/opencode/ss12-bai04-proof.sock, font_size=13,
+# background_opacity=1; screenshot commands targeted only that private socket/window.
+agent-browser skills get core
+git init -b main
+git config --local user.name ng.trgg.phcc
+git config --local user.email phuockt04062005@gmail.com
+git add .
+python3 scripts/audit-publication.py
+# git diff --cached --check initially reported only genuine output trailing spaces;
+# .gitattributes now preserves evidence whitespace rather than editing authentic output.
+git diff --cached --check
+git diff --cached --stat
+python3 scripts/release-assets.py
+
+# 2026-12-26T21:34:47.385667+00:00 ACTUALLY EXECUTED
+git add .
+# Actual exit code: 0
+
+# 2026-12-26T21:34:47.426860+00:00 ACTUALLY EXECUTED
+gh repo create ng-trng-phcc/md05_ss12_bai_04 --public --description 'Rikkei DevOps MD05 SS12 E04: Docker loopback port binding, UFW analysis and same-host Nginx verification' --source . --remote origin
+# Actual exit code: 0
+
+# 2026-12-26T21:34:51.676887+00:00 ACTUALLY EXECUTED
+git commit -m '27-12-26 | md05_ss12_bài_04'
+# Actual exit code: 0

@@ -1,0 +1,8 @@
+services:
+  backend:
+    image: my-spring-boot-app:latest
+    ports:
+      - target: 8080
+        published: "8080"
+        host_ip: 127.0.0.1
+        protocol: tcp

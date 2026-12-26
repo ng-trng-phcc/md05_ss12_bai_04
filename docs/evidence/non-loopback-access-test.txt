@@ -1,0 +1,13 @@
+Local test from physical host to its own active non-loopback IPv4 (address redacted).
+TCP target=HOST_NON_LOOPBACK_IPV4:19084
+Before: {"curl_exit": 0, "headers": "HTTP/1.1 200 \nContent-Type: application/json\nTransfer-Encoding: chunked\nDate: Sat, 26 Dec 2026 21:29:15 GMT", "body": "{\"version\":\"1.0.0\",\"service\":\"ss12-bai04-backend\",\"status\":\"UP\"}", "stderr": "", "status": 200, "json": {"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}}
+Actual curl exit=7
+*   Trying HOST_NON_LOOPBACK_IPV4:19084...
+* connect to HOST_NON_LOOPBACK_IPV4 port 19084 from HOST_NON_LOOPBACK_IPV4 port 60412 failed: Connection refused
+* Failed to connect to HOST_NON_LOOPBACK_IPV4:19084 after 0 ms: Could not connect to server
+* closing connection #0
+curl: (7) Failed to connect to HOST_NON_LOOPBACK_IPV4:19084 after 0 ms: Could not connect to server
+
+After: {"curl_exit": 0, "headers": "HTTP/1.1 200 \nContent-Type: application/json\nTransfer-Encoding: chunked\nDate: Sat, 26 Dec 2026 21:29:16 GMT", "body": "{\"version\":\"1.0.0\",\"service\":\"ss12-bai04-backend\",\"status\":\"UP\"}", "stderr": "", "status": 200, "json": {"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}}
+After Nginx: {"curl_exit": 0, "headers": "HTTP/1.1 200 \nServer: nginx\nDate: Sat, 26 Dec 2026 21:29:16 GMT\nContent-Type: application/json\nTransfer-Encoding: chunked\nConnection: keep-alive\nX-Content-Type-Options: nosniff\nX-Frame-Options: DENY", "body": "{\"version\":\"1.0.0\",\"service\":\"ss12-bai04-backend\",\"status\":\"UP\"}", "stderr": "", "status": 200, "json": {"version": "1.0.0", "service": "ss12-bai04-backend", "status": "UP"}}
+Not an independent external-client / Internet test.

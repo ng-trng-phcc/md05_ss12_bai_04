@@ -1,0 +1,18 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:30+07:00
+
+$ cat docs/legacy/docker-compose.yml
+version: '3'
+
+services:
+  backend:
+    image: my-spring-boot-app:latest
+
+    ports:
+      - "8080:8080"
+
+Original configuration analysis only. NOT DEPLOYED.
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:30  ─╮
+╰─                                                                                                                                           ─╯

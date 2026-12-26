@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01_original_docker_port_mapping.png",
+    "bytes": 91372,
+    "sha256": "6643c105055d2916a1e6cc7e3e217dbe51d34606415ece00080f7870b70ee209",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "02_corrected_loopback_port_mapping.png",
+    "bytes": 168618,
+    "sha256": "362cf0087090e3546d747431f522888b3fd49ba08b12e7373c2d7c11dedebf75",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "03_docker_compose_configuration_valid.png",
+    "bytes": 108683,
+    "sha256": "5288c66cf890b99fec5322641f0e75a063cf661df9bdcdc749367782520c0d2a",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "04_backend_container_running.png",
+    "bytes": 236042,
+    "sha256": "21af9961c75d65f0222f0190f99e22e45e3a52542f912aa8ccf537ab64562b81",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "05_docker_loopback_binding_verified.png",
+    "bytes": 160487,
+    "sha256": "17c3bb4896d097afff4408dc18b0c8b885abc1d8b88cf65e5e5de52d9f066d8b",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "06_backend_localhost_access_success.png",
+    "bytes": 139714,
+    "sha256": "997ec0df3b79cc0a1b6f571717f1fe0da349d682f93f5c3a6104be84ea3fbe48",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "07_nginx_same_host_proxy_configuration.png",
+    "bytes": 184371,
+    "sha256": "8cfd655a4dc295442b13e40d1b7dec9caec87570d90b804ca50267b30511fa3e",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "08_nginx_configuration_validation_success.png",
+    "bytes": 95435,
+    "sha256": "a3c39043aa92b8308c4716970a71049008f84f90b33f295d73325a37b371c200",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "09_nginx_backend_proxy_http_200.png",
+    "bytes": 186196,
+    "sha256": "f1db4f6fe7dfdcf3fb92165e057874d74792ee6b1fc8ce2bd76808ca70459694",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "10_non_loopback_backend_access_blocked.png",
+    "bytes": 205063,
+    "sha256": "00c466bb5644b5161a009c38263e93ced810d900144641d3ec3e6a8140ccca69",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "11_backend_remains_healthy_after_negative_test.png",
+    "bytes": 150157,
+    "sha256": "ae3104de1ad8b2fd742a4c98148a9fe628cca816b6551e7c519c91cc0549a95b",
+    "required_text_found_in_real_buffer_and_ocr": true
+  },
+  {
+    "file": "12_docker_port_security_verification_passed.png",
+    "bytes": 176042,
+    "sha256": "9c271a007e5725c586ea927173f2450d02662c157fe091b13f3cb9da43602d9b",
+    "required_text_found_in_real_buffer_and_ocr": true
+  }
+]

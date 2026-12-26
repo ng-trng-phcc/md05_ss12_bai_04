@@ -1,0 +1,18 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:36+07:00
+
+$ docker compose -p rikkei-ss12-bai04 ps
+rikkei-ss12-bai04-backend | Up 27 seconds (healthy) | 127.0.0.1:19084->8080/tcp
+
+$ docker logs --tail 7 rikkei-ss12-bai04-backend
+2026-12-26T21:29:11.265Z  INFO 1 --- [ss12-bai04-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-26T21:29:11.266Z  INFO 1 --- [ss12-bai04-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 818 ms
+2026-12-26T21:29:11.714Z  INFO 1 --- [ss12-bai04-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-26T21:29:11.734Z  INFO 1 --- [ss12-bai04-backend] [           main] v.r.d.e.ExportTimeoutLabApplication      : Started ExportTimeoutLabApplication in 2.058 seconds (process running for 2.762)
+2026-12-26T21:29:14.188Z  INFO 1 --- [ss12-bai04-backend] [0.0-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T21:29:14.188Z  INFO 1 --- [ss12-bai04-backend] [0.0-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T21:29:14.189Z  INFO 1 --- [ss12-bai04-backend] [0.0-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:37  ─╮
+╰─                                                                                                                                           ─╯

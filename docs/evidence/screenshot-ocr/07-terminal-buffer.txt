@@ -1,0 +1,29 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:44+07:00
+
+$ sed -n 20,42p nginx/lab/nginx.conf
+    server {
+        listen 127.0.0.1:18094;
+        server_name api.example.test;
+        add_header X-Content-Type-Options nosniff always;
+        add_header X-Frame-Options DENY always;
+        location / {
+            proxy_pass http://127.0.0.1:19084;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_connect_timeout 3s;
+            proxy_read_timeout 5s;
+            proxy_send_timeout 5s;
+        }
+    }
+}
+
+$ python3 -c "compare host and tracked Nginx network namespaces"
+Actual Nginx PID: 371174; Nginx netns=net:[4026531833]; host netns=net:[4026531833]; equal=True
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:44  ─╮
+╰─                                                                                                                                           ─╯

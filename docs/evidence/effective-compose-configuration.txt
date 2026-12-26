@@ -1,0 +1,39 @@
+name: rikkei-ss12-bai04
+services:
+  backend:
+    container_name: rikkei-ss12-bai04-backend
+    image: rikkei-ss12-bai04-backend:1.0.0
+    logging:
+      driver: json-file
+      options:
+        max-file: "2"
+        max-size: 2m
+    networks:
+      backend-network: null
+    build:
+      context: REPOSITORY_ROOT/backend
+      dockerfile: Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -T
+        - "3"
+        - -O
+        - /dev/null
+        - http://127.0.0.1:8080/api/health
+      timeout: 4s
+      interval: 5s
+      retries: 12
+      start_period: 20s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "19084"
+        protocol: tcp
+networks:
+  backend-network:
+    name: rikkei-ss12-bai04_backend-network
+    driver: bridge

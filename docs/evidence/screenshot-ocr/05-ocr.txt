@@ -1,0 +1,38 @@
+Estimating resolution as 242
+RIKKEI DEVOPS | MDO5 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:40+07:00
+
+$ docker port rikkei-ss12-bai04-backend
+8080/tcp -> 127.0.0.1:19084
+
+$ python3 scripts/verify-port-binding.py --port 19084
+{
+"name": "/rikkei-ss12-bai04-backend",
+"project": "rikkei-ss12-bai04",
+"running": true,
+"health": "healthy",
+"configured_bindings": {
+"8080/tcp": [
+{
+"HostIp": "127.0.0.1",
+"HostPort": "19084"
+i
+]
+Tey
+"runtime_bindings": {
+"8080/tcp": [
+{
+"HostIp": "127.0.0.1",
+"HostPort": "19084"
+i
+]
+Tey
+"jpv6_publication": false,
+"wildcard_publication": false,
+"assertions_satisfied": true
+
+}
+
+[End of assignment-specific command output]
+
+at 04:29:40 ©

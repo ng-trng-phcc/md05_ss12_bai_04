@@ -1,0 +1,32 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:32+07:00
+
+$ cat docs/reference/docker-compose.yml
+version: '3'
+
+services:
+  backend:
+    image: my-spring-boot-app:latest
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+$ sed -n 1,12p docker-compose.yml
+services:
+  backend:
+    build:
+      context: ./backend
+    image: rikkei-ss12-bai04-backend:1.0.0
+    container_name: rikkei-ss12-bai04-backend
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8080}:8080"
+    networks:
+      - backend-network
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+
+Actual lab: BACKEND_HOST_PORT=19084 (8080 already occupied).
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:32  ─╮
+╰─                                                                                                                                           ─╯

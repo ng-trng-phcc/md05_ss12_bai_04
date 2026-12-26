@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-12-26T21:29:16.208673+00:00",
+  "docker_engine": "29.9.2-ce",
+  "mode": "rootless",
+  "backend_host_port": 19084,
+  "nginx_host_port": 18094,
+  "binding": {
+    "name": "/rikkei-ss12-bai04-backend",
+    "project": "rikkei-ss12-bai04",
+    "running": true,
+    "health": "healthy",
+    "configured_bindings": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "19084"
+        }
+      ]
+    },
+    "runtime_bindings": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "19084"
+        }
+      ]
+    },
+    "ipv6_publication": false,
+    "wildcard_publication": false,
+    "assertions_satisfied": true
+  },
+  "loopback_http_status": 200,
+  "products_http_status": 200,
+  "nginx_http_status": 200,
+  "same_host_network_namespace": true,
+  "forwarded_headers_verified": true,
+  "local_non_loopback_curl_exit": 7,
+  "before_negative_health": {
+    "version": "1.0.0",
+    "service": "ss12-bai04-backend",
+    "status": "UP"
+  },
+  "after_negative_health": {
+    "version": "1.0.0",
+    "service": "ss12-bai04-backend",
+    "status": "UP"
+  },
+  "after_negative_proxy_status": 200,
+  "container_health": "healthy",
+  "independent_external_client": "NOT EXECUTED: no existing independently routed authorized peer with a positive-control endpoint was used",
+  "wildcard_runtime_experiment": "NOT EXECUTED: documented risk baseline only",
+  "firewall_changes": "NONE: no host firewall mutation commands executed; no privileged firewall-dump comparison claimed",
+  "original_running_containers_still_running": true,
+  "mandatory_runtime_assertions_satisfied": true
+}

@@ -1,0 +1,26 @@
+Estimating resolution as 240
+RIKKEI DEVOPS | MDO5 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:54+07:00
+
+LIVE backend health AFTER the recorded negative test
+
+$ curl --noproxy "x" -j --max-time 5 http://127.0.0.1:19084/api/health
+HTTP/1.1 200
+
+Content-Type: application/json
+
+Transfer-Encoding: chunked
+
+Date: Sat, 26 Dec 2026 21:29:54 GMT
+
+{"version":"1.0.0","service":"ss12-bai04-backend", "status": "UP"}
+
+$ curl --noproxy "x" -sS --max-time 5 http://127.0.0.1:19084/api/products
+[{"name":"Synthetic Notebook", "price":25000,"id":1},{"name":"Synthetic Pencil","price":5000,"id":2}]
+
+$ docker inspect --format {{.State.Health.Status}} rikkei-ss12-bai04-backend
+healthy
+
+[End of assignment-specific command output]
+
+a v at 04:29:54 ©

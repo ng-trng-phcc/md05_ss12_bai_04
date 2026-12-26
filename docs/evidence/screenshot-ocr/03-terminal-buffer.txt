@@ -1,0 +1,20 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:34+07:00
+
+$ docker compose -p rikkei-ss12-bai04 config -q
+Actual command exit code: 0
+
+$ docker compose -p rikkei-ss12-bai04 config --format json | jq .services.backend.ports
+[
+  {
+    "mode": "ingress",
+    "host_ip": "127.0.0.1",
+    "target": 8080,
+    "published": "19084",
+    "protocol": "tcp"
+  }
+]
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:35  ─╮
+╰─                                                                                                                                           ─╯

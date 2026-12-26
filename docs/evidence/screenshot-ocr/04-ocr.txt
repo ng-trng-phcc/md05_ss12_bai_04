@@ -1,0 +1,100 @@
+Estimating resolution as 237
+RIKKEI DEVOPS | MDO5 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+
+2026-12-27T04:29:36+07:00
+
+$ docker compose -p rikkei-ss12-bai04 ps
+
+rikkei-ss12-bai04-backend | Up 27 seconds (healthy)
+
+$ docker logs --tail 7 rikkei-ss12-bai04-backend
+
+2026-12-267T21:29:11.265Z
+ded WebApplicationContext
+2026-12-267T21:29:11.266Z
+
+INFO
+
+INFO
+
+———
+
+———
+
+t: initialization completed in 818 ms
+
+2026-12-267T21:29:11.714Z
+
+80 (http) with context path '/'
+
+2026-12-267T21:29:11.734Z
+
+pplication in 2.058 seconds (process running for 2.762)
+
+2026-12-267T21:29:14.188Z
+
+INFO
+
+INFO
+
+INFO
+
+———
+
+———
+
+———
+
+tcherServlet 'dispatcherServlet'
+
+2026-12-267T21:29:14.188Z
+patcherServlet'
+2026-12-267T21:29:14.189Z
+in 1 ms
+
+INFO
+
+INFO
+
+———
+
+———
+
+[ss12-bai04-backend] [0.0-8080-exec-1]
+
+[ss12-bai04-backend] [0.0-8080-exec-1]
+
+[ss12-bai04-backend] [0.0-8080-exec-1]
+
+[End of assignment-specific command output]
+
+| 127.0.0.1:19084->8080/tcp
+
+w.
+
+oO.
+
+[ss12-bai04-backend] [ main] o.
+[ss12-bai04-backend] [ main]
+[ss12-bai04-backend] [ main]
+[ss12-bai04-backend] [ main]
+
+-c.c.C. [Tomcat]. [localhost].[/]
+.c.ServletWebServerApplicationContext
+.b.w.embedded. tomcat. TomcatWebServer
+-d.e.ExportTimeoutLabApplication
+-c.c.C. [Tomcat]. [localhost].[/]
+-web.servlet.DispatcherServlet
+
+-web.servlet.DispatcherServlet
+
+Initializing Spring embed
+Root WebApplicationContex
+Tomcat started on port 80
+Started ExportTimeoutLabA
+Initializing Spring Dispa
+Initializing Servlet 'dis
+
+Completed initialization
+
+at 04:29:37 ©

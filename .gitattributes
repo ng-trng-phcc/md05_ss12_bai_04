@@ -1,0 +1,2 @@
+# Preserve genuine terminal outputs (including harmless trailing spaces).
+docs/evidence/** whitespace=-blank-at-eol

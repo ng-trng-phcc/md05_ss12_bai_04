@@ -1,0 +1,3 @@
+nginx: the configuration file /home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/nginx-prefix/nginx.conf syntax is ok
+nginx: configuration file /home/white_ember/DevOps-Lab/md05_ss12_bai_04/.runtime/nginx-prefix/nginx.conf test is successful
+exit_code=0

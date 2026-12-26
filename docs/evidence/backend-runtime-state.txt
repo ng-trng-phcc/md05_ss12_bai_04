@@ -1,0 +1,7 @@
+NAME                        IMAGE                             COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+rikkei-ss12-bai04-backend   rikkei-ss12-bai04-backend:1.0.0   "java -Xms32m -Xmx19…"   backend   7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:19084->8080/tcp
+
+8080/tcp -> 127.0.0.1:19084
+
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:19084      0.0.0.0:*    users:(("rootlesskit",pid=6394,fd=8))

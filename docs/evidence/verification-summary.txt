@@ -1,0 +1,14 @@
+Executed at 2026-12-26T21:29:16.208673+00:00
+Docker 29.9.2-ce / rootless / Compose 5.8.0
+Original 8080:8080: CONFIGURATION ANALYSIS ONLY; never executed.
+Runtime binding: 8080/tcp -> 127.0.0.1:19084
+Host loopback health: HTTP 200; products: HTTP 200
+Same-host native Nginx: HTTP 200; matching backend identity and network namespace.
+Local non-loopback direct connection: curl exit 7; could not connect.
+Backend after negative test: HTTP 200; Docker health=healthy
+Wildcard / IPv6 publication: absent in actual Docker configured and runtime bindings.
+Independent external-client test: NOT EXECUTED.
+Existing host UFW/iptables/nftables: no changes issued; SS10 environment untouched.
+All mandatory runtime assertions: SATISFIED
+
+Cleanup verified: exact assignment processes/containers/network removed; ports 19084/18094 released; image preserved.

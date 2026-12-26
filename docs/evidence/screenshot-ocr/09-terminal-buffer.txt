@@ -1,0 +1,26 @@
+RIKKEI DEVOPS | MD05 SS12 E04 | AUTHENTIC EXECUTION EVIDENCE
+2026-12-27T04:29:48+07:00
+
+$ curl --noproxy "*" -i -H "Host: api.example.test" http://127.0.0.1:18094/api/health
+HTTP/1.1 200 
+Server: nginx
+Date: Sat, 26 Dec 2026 21:29:48 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"version":"1.0.0","service":"ss12-bai04-backend","status":"UP"}
+
+$ curl ... /api/verification/request-info
+{"service":"ss12-bai04-backend","Host":"api.example.test","X-Real-IP":"127.0.0.1","X-Forwarded-For":"127.0.0.1","X-Forwarded-Proto":"http"}
+
+$ tail -n 3 .runtime/nginx-prefix/logs/access.log
+GET /api/health status=200 upstream=127.0.0.1:19084 upstream_status=200
+GET /api/health status=200 upstream=127.0.0.1:19084 upstream_status=200
+GET /api/verification/request-info status=200 upstream=127.0.0.1:19084 upstream_status=200
+
+[End of assignment-specific command output]
+╭─    ~/DevOps-Lab/md05_ss12_bai_04 ··············································································· ✔  at 04:29:49  ─╮
+╰─                                                                                                                                           ─╯

@@ -1,0 +1,33 @@
+{
+  "health": {
+    "curl_exit": 0,
+    "headers": "HTTP/1.1 200 \nContent-Type: application/json\nTransfer-Encoding: chunked\nDate: Sat, 26 Dec 2026 21:29:15 GMT",
+    "body": "{\"version\":\"1.0.0\",\"service\":\"ss12-bai04-backend\",\"status\":\"UP\"}",
+    "stderr": "",
+    "status": 200,
+    "json": {
+      "version": "1.0.0",
+      "service": "ss12-bai04-backend",
+      "status": "UP"
+    }
+  },
+  "products": {
+    "curl_exit": 0,
+    "headers": "HTTP/1.1 200 \nContent-Type: application/json\nTransfer-Encoding: chunked\nDate: Sat, 26 Dec 2026 21:29:15 GMT",
+    "body": "[{\"name\":\"Synthetic Notebook\",\"price\":25000,\"id\":1},{\"name\":\"Synthetic Pencil\",\"price\":5000,\"id\":2}]",
+    "stderr": "",
+    "status": 200,
+    "json": [
+      {
+        "name": "Synthetic Notebook",
+        "price": 25000,
+        "id": 1
+      },
+      {
+        "name": "Synthetic Pencil",
+        "price": 5000,
+        "id": 2
+      }
+    ]
+  }
+}

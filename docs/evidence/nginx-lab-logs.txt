@@ -1,0 +1,7 @@
+ACCESS
+GET /api/health status=200 upstream=127.0.0.1:19084 upstream_status=200
+GET /api/verification/request-info status=200 upstream=127.0.0.1:19084 upstream_status=200
+GET /api/health status=200 upstream=127.0.0.1:19084 upstream_status=200
+
+ERROR
+(empty)

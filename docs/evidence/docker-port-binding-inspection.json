@@ -1,0 +1,25 @@
+{
+  "name": "/rikkei-ss12-bai04-backend",
+  "project": "rikkei-ss12-bai04",
+  "running": true,
+  "health": "healthy",
+  "configured_bindings": {
+    "8080/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "19084"
+      }
+    ]
+  },
+  "runtime_bindings": {
+    "8080/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "19084"
+      }
+    ]
+  },
+  "ipv6_publication": false,
+  "wildcard_publication": false,
+  "assertions_satisfied": true
+}

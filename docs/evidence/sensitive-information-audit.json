@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-26T21:34:51.395332+00:00",
+  "index_files_scanned": 92,
+  "reachable_commits_scanned": 0,
+  "history_file_versions_scanned": 0,
+  "detected_sensitive_pattern_count": 0,
+  "forbidden_tracked_artifacts": 0,
+  "screenshots_hash_verified": 12,
+  "screenshot_visual_review": "All twelve final assignment-only Kitty screenshots reviewed; no unrelated apps/credentials captured",
+  "limits": "Pattern audit plus source/config/manual evidence review, not a mathematical guarantee of secret absence; ignored runtime/JARs never staged",
+  "passed": true
+}

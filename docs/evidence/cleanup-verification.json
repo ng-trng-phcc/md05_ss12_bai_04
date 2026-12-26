@@ -1,0 +1,10 @@
+{
+  "assignment_nginx_stopped": true,
+  "assignment_containers_absent": true,
+  "assignment_networks_absent": true,
+  "ports_released": [
+    19084,
+    18094
+  ],
+  "reusable_image_preserved": true
+}

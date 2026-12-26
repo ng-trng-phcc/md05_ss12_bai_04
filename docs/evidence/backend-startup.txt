@@ -1,0 +1,49 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 588B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 458B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.8_9-jre-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 116B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 200B done
+#5 DONE 0.0s
+
+#6 [1/3] FROM docker.io/library/eclipse-temurin:21.0.8_9-jre-alpine@sha256:990397e0495ac088ab6ee3d949a2e97b715a134d8b96c561c5d130b3786a489d
+#6 resolve docker.io/library/eclipse-temurin:21.0.8_9-jre-alpine@sha256:990397e0495ac088ab6ee3d949a2e97b715a134d8b96c561c5d130b3786a489d 0.0s done
+#6 DONE 0.0s
+
+#7 [2/3] WORKDIR /app
+#7 CACHED
+
+#8 [3/3] COPY target/loopback-security-lab.jar /app/app.jar
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:b8ba43ada69fc0e50a107ab9048afa60e08200000a847ec046b1040e9f0989c3 done
+#9 exporting config sha256:def21aea7030d5981b283e6b4e9c68b0e5b7625ab3d5ceaeafd171152dc40bb3 done
+#9 exporting attestation manifest sha256:b56425ebbbe4337a916d58814d455981b97c4784fea1d99224778bfd6448f304 0.0s done
+#9 exporting manifest list sha256:a971653aedbcecbe14afa99725ba099104ebe9ead2cf65a16fbde64100dc74b6 0.0s done
+#9 naming to docker.io/library/rikkei-ss12-bai04-backend:1.0.0 done
+#9 unpacking to docker.io/library/rikkei-ss12-bai04-backend:1.0.0 done
+#9 DONE 0.1s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ Image rikkei-ss12-bai04-backend:1.0.0 Building 
+ Image rikkei-ss12-bai04-backend:1.0.0 Built 
+ Network rikkei-ss12-bai04_backend-network Creating 
+ Network rikkei-ss12-bai04_backend-network Created 
+ Container rikkei-ss12-bai04-backend Creating 
+ Container rikkei-ss12-bai04-backend Created 
+ Container rikkei-ss12-bai04-backend Starting 
+ Container rikkei-ss12-bai04-backend Started 

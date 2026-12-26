@@ -1,0 +1,10 @@
+test_reject_ipv4_wildcard (__main__.BindingTest.test_reject_ipv4_wildcard) ... ok
+test_reject_ipv6_wildcard (__main__.BindingTest.test_reject_ipv6_wildcard) ... ok
+test_reject_stopped (__main__.BindingTest.test_reject_stopped) ... ok
+test_reject_wrong_project (__main__.BindingTest.test_reject_wrong_project) ... ok
+test_valid (__main__.BindingTest.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

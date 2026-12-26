@@ -1,0 +1,7 @@
+.env
+.runtime/
+backend/target/
+*.jar
+*.log
+__pycache__/
+*.pyc
